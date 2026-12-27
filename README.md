@@ -136,3 +136,6 @@ Gazebo (pure ANN E5, executed by ros2_control): the executed tool error is 6.6â€
 - The closed-form solution is exact for this robot, so the network is a study of learned IK rather than a replacement for it.
 - Gazebo uses approximate link masses and inertias, and a position-controlled trajectory controller.
 - The large `.npz` datasets are not stored here. Step 3 regenerates them, and `data/*.json` holds their SHA-256 hashes.
+
+## Licence
+[MIT](LICENSE)
