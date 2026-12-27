@@ -1,0 +1,63 @@
+{
+  "model": "E5_xyz_6d_sincos_1M_w512",
+  "p2p_random_goals": {
+    "n": 200,
+    "ann_pos_mean_mm": 7.996183842769,
+    "ann_pos_max_mm": 36.101689150409534,
+    "ann_rot_mean_deg": 2.5922579957486795,
+    "hybrid_pos_max_mm": 0.0009763520984929586,
+    "hybrid_success": 1.0,
+    "hybrid_median_iters": 2.0
+  },
+  "p2p_line": {
+    "n_waypoints": 200,
+    "analytical_valid_frac": 1.0,
+    "analytical_pos_max_mm": 4.783309287441108e-13,
+    "ann_pos_mean_mm": 6.711221207461977,
+    "ann_pos_max_mm": 20.77267931310445,
+    "ann_rot_mean_deg": 2.445891986814873,
+    "ann_rot_max_deg": 5.475601187680433,
+    "ann_joint_mae_vs_analytical_deg": 0.7251419717980594,
+    "ann_max_joint_step_deg": 1.0770380504113863,
+    "analytical_max_joint_step_deg": 0.4622286956182264,
+    "hybrid_pos_max_mm": 0.00029298285716152807,
+    "hybrid_rot_max_deg": 5.142524676474185e-05,
+    "hybrid_success": 1.0,
+    "hybrid_median_iters": 2.0,
+    "hybrid_same_branch_frac": 1.0
+  },
+  "circle_r10cm": {
+    "n_waypoints": 300,
+    "analytical_valid_frac": 1.0,
+    "analytical_pos_max_mm": 3.7751664318895326e-13,
+    "ann_pos_mean_mm": 13.46992112012683,
+    "ann_pos_max_mm": 28.39720700185201,
+    "ann_rot_mean_deg": 2.6557397328827155,
+    "ann_rot_max_deg": 4.197515711313199,
+    "ann_joint_mae_vs_analytical_deg": 0.7476625767480891,
+    "ann_max_joint_step_deg": 0.43630675111905276,
+    "analytical_max_joint_step_deg": 0.24446770335538298,
+    "hybrid_pos_max_mm": 0.0009512895125138935,
+    "hybrid_rot_max_deg": 1.5926940848252804e-05,
+    "hybrid_success": 1.0,
+    "hybrid_median_iters": 2.0,
+    "hybrid_same_branch_frac": 1.0
+  },
+  "figure8_tilting": {
+    "n_waypoints": 400,
+    "analytical_valid_frac": 1.0,
+    "analytical_pos_max_mm": 4.0221650305342745e-13,
+    "ann_pos_mean_mm": 13.266601849132476,
+    "ann_pos_max_mm": 28.870354348328362,
+    "ann_rot_mean_deg": 2.6067828804339057,
+    "ann_rot_max_deg": 5.42165526045668,
+    "ann_joint_mae_vs_analytical_deg": 0.7413331639920564,
+    "ann_max_joint_step_deg": 1.5867138684148163,
+    "analytical_max_joint_step_deg": 0.4959896155495021,
+    "hybrid_pos_max_mm": 0.0009263303004970287,
+    "hybrid_rot_max_deg": 1.668685248064749e-05,
+    "hybrid_success": 1.0,
+    "hybrid_median_iters": 2.0,
+    "hybrid_same_branch_frac": 1.0
+  }
+}

@@ -1,0 +1,39 @@
+# NeuroIK default configuration. Units: metres, radians.
+seed: 42
+
+dataset:
+  branch_name: puma_qn_branch           # (shoulder=+1, elbow=-1, wrist=+1), contains Corke qn
+  branch: [1, -1, 1]
+  n_samples: 250000
+  split: [0.70, 0.15, 0.15]
+  all_branches_n_samples: 250000        # for the multi-solution ablation (E0)
+  matlab_export_n: 5000
+  n_samples_large: 1000000             # E4/E5; first 250k identical to the main set, same val/test
+
+train:
+  hidden: [256, 256, 256, 256]
+  activation: tanh
+  batch_size: 1024
+  lr: 1.0e-3
+  weight_decay: 0.0
+  max_epochs: 300
+  patience: 30                         # early stopping on validation loss
+  lr_patience: 10                      # ReduceLROnPlateau
+  lr_factor: 0.5
+  min_lr: 1.0e-6
+  torch_threads: 8
+
+experiments:
+  # name: [input_mode, output_mode, dataset]
+  E0_allbranches_xyz_rpy_angle: [xyz_rpy, angle, all]
+  E1_xyz_rpy_angle:            [xyz_rpy, angle, branch]   # paper-style: position + Euler -> joint angles
+  E2_xyz_6d_angle:             [xyz_6d, angle, branch]    # extension: continuous rotation input
+  E3_xyz_6d_sincos:            [xyz_6d, sincos, branch]   # extension: continuous angle output
+  E4_xyz_6d_sincos_1M:         [xyz_6d, sincos, branch_1m]                       # extension: 4x more data
+  E5_xyz_6d_sincos_1M_w512:    [xyz_6d, sincos, branch_1m, {hidden: [512, 512, 512, 512]}]  # + wider net
+
+numerical_ik:
+  max_iter: 200
+  tol_pos: 1.0e-6
+  tol_rot: 1.0e-6
+  damping: 0.01

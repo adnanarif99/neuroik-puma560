@@ -1,0 +1,20 @@
+{
+  "python": "3.11.14",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpu": "Apple M4 Pro",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "torch": "2.14.0",
+  "torch_cuda": false,
+  "torch_mps": true,
+  "matplotlib": "3.11.2",
+  "pyyaml": "6.0.3",
+  "pandas": "3.0.6",
+  "matlab_app": [
+    "MATLAB_R2026a.app"
+  ],
+  "ros2_on_path": null,
+  "gz_on_path": null,
+  "docker_on_path": null
+}

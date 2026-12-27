@@ -1,0 +1,302 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="puma560">
+  <link name="world" />
+  <link name="base_link">
+    <visual name="pedestal_visual">
+      <origin xyz="0.000000 0.000000 -0.330000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.1200" length="0.660000" />
+      </geometry>
+      <material name="grey">
+        <color rgba="0.6 0.6 0.65 1" />
+      </material>
+    </visual>
+    <collision name="pedestal_collision">
+      <origin xyz="0.000000 0.000000 -0.330000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.1200" length="0.660000" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="50.0" />
+      <inertia ixx="5" iyy="5" izz="5" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0 0 -0.33" rpy="0 0 0" />
+    </inertial>
+  </link>
+  <joint name="world_to_base" type="fixed">
+    <parent link="world" />
+    <child link="base_link" />
+    <origin xyz="0 0 0.66" rpy="0 0 0" />
+  </joint>
+  <link name="link1">
+    <visual name="l1j_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.0800" length="0.160000" />
+      </geometry>
+      <material name="grey">
+        <color rgba="0.6 0.6 0.65 1" />
+      </material>
+    </visual>
+    <collision name="l1j_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.0800" length="0.160000" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.000000 0 0.000000" rpy="0 0 0" />
+      <mass value="10.0" />
+      <inertia ixx="1.808333e-02" iyy="1.808333e-02" izz="3.200000e-02" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="joint1" type="revolute">
+    <parent link="base_link" />
+    <child link="link1" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000000 0.000000000 0.000000000" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.792527" upper="2.792527" effort="97.6" velocity="8.0" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="link2">
+    <visual name="l2a_visual">
+      <origin xyz="0.215900 0.000000 0.000000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.0600" length="0.431800" />
+      </geometry>
+      <material name="orange">
+        <color rgba="0.95 0.5 0.1 1" />
+      </material>
+    </visual>
+    <collision name="l2a_collision">
+      <origin xyz="0.215900 0.000000 0.000000" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.0600" length="0.431800" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.215900 0 0.000000" rpy="0 0 0" />
+      <mass value="17.4" />
+      <inertia ixx="2.860143e-01" iyy="2.860143e-01" izz="3.132000e-02" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="joint2" type="revolute">
+    <parent link="link1" />
+    <child link="link2" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="1.570796327 0.000000000 0.000000000" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.785398" upper="3.926991" effort="186.4" velocity="10.0" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="link3">
+    <visual name="l3d_visual">
+      <origin xyz="0.000000 0.000000 0.075025" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.0500" length="0.150050" />
+      </geometry>
+      <material name="grey">
+        <color rgba="0.6 0.6 0.65 1" />
+      </material>
+    </visual>
+    <collision name="l3d_collision">
+      <origin xyz="0.000000 0.000000 0.075025" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.0500" length="0.150050" />
+      </geometry>
+    </collision>
+    <visual name="l3a_visual">
+      <origin xyz="0.010150 0.000000 0.150050" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.0500" length="0.020300" />
+      </geometry>
+      <material name="grey">
+        <color rgba="0.6 0.6 0.65 1" />
+      </material>
+    </visual>
+    <collision name="l3a_collision">
+      <origin xyz="0.010150 0.000000 0.150050" rpy="0.000000 1.570796 0.000000" />
+      <geometry>
+        <cylinder radius="0.0500" length="0.020300" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.010150 0 0.075025" rpy="0 0 0" />
+      <mass value="4.8" />
+      <inertia ixx="1.460765e-02" iyy="1.460765e-02" izz="6.000000e-03" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="joint3" type="revolute">
+    <parent link="link2" />
+    <child link="link3" />
+    <origin xyz="0.431800 0.000000 0.000000" rpy="0.000000000 0.000000000 0.000000000" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.926991" upper="0.785398" effort="89.4" velocity="10.0" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="link4">
+    <visual name="l4d_visual">
+      <origin xyz="0.000000 0.000000 0.215900" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.0400" length="0.431800" />
+      </geometry>
+      <material name="orange">
+        <color rgba="0.95 0.5 0.1 1" />
+      </material>
+    </visual>
+    <collision name="l4d_collision">
+      <origin xyz="0.000000 0.000000 0.215900" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.0400" length="0.431800" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.000000 0 0.215900" rpy="0 0 0" />
+      <mass value="0.82" />
+      <inertia ixx="1.306883e-02" iyy="1.306883e-02" izz="6.560000e-04" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="joint4" type="revolute">
+    <parent link="link3" />
+    <child link="link4" />
+    <origin xyz="0.020300 0.000000 0.150050" rpy="-1.570796327 0.000000000 0.000000000" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.919862" upper="2.967060" effort="24.2" velocity="5.0" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="link5">
+    <visual name="l5j_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.0350" length="0.070000" />
+      </geometry>
+      <material name="grey">
+        <color rgba="0.6 0.6 0.65 1" />
+      </material>
+    </visual>
+    <collision name="l5j_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.0350" length="0.070000" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.000000 0 0.000000" rpy="0 0 0" />
+      <mass value="0.34" />
+      <inertia ixx="1.749583e-04" iyy="1.749583e-04" izz="2.082500e-04" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="joint5" type="revolute">
+    <parent link="link4" />
+    <child link="link5" />
+    <origin xyz="0.000000 0.000000 0.431800" rpy="1.570796327 0.000000000 0.000000000" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.745329" upper="1.745329" effort="20.1" velocity="5.0" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="link6">
+    <visual name="l6j_visual">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.0300" length="0.060000" />
+      </geometry>
+      <material name="grey">
+        <color rgba="0.6 0.6 0.65 1" />
+      </material>
+    </visual>
+    <collision name="l6j_collision">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+      <geometry>
+        <cylinder radius="0.0300" length="0.060000" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.000000 0 0.000000" rpy="0 0 0" />
+      <mass value="0.09" />
+      <inertia ixx="3.900000e-05" iyy="3.900000e-05" izz="4.050000e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="joint6" type="revolute">
+    <parent link="link5" />
+    <child link="link6" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="-1.570796327 0.000000000 0.000000000" />
+    <axis xyz="0 0 1" />
+    <limit lower="-4.642576" upper="4.642576" effort="21.3" velocity="5.0" />
+    <dynamics damping="0.5" friction="0.0" />
+  </joint>
+  <link name="tool0" />
+  <joint name="tool_joint" type="fixed">
+    <parent link="link6" />
+    <child link="tool0" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000000 0.000000000 0.000000000" />
+  </joint>
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="joint1">
+      <command_interface name="position">
+        <param name="min">-2.792527</param>
+        <param name="max">2.792527</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.000000</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="joint2">
+      <command_interface name="position">
+        <param name="min">-0.785398</param>
+        <param name="max">3.926991</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.785398</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="joint3">
+      <command_interface name="position">
+        <param name="min">-3.926991</param>
+        <param name="max">0.785398</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">-3.141593</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="joint4">
+      <command_interface name="position">
+        <param name="min">-1.919862</param>
+        <param name="max">2.967060</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.000000</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="joint5">
+      <command_interface name="position">
+        <param name="min">-1.745329</param>
+        <param name="max">1.745329</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.785398</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="joint6">
+      <command_interface name="position">
+        <param name="min">-4.642576</param>
+        <param name="max">4.642576</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.000000</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>__CONTROLLERS_YAML__</parameters>
+    </plugin>
+  </gazebo>
+</robot>

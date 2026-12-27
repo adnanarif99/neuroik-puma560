@@ -1,0 +1,64 @@
+{
+  "fk_qz_reference": {
+    "pass": true,
+    "p": [
+      0.4521,
+      -0.15005,
+      0.4318
+    ],
+    "R_is_identity": true
+  },
+  "fk_qr_reference": {
+    "pass": true,
+    "p": [
+      0.0203,
+      -0.15005,
+      0.8636
+    ],
+    "expected": [
+      0.0203,
+      -0.15005,
+      0.8636
+    ]
+  },
+  "fk_closed_form_position": {
+    "pass": true,
+    "max_abs_err_m": 3.3306690738754696e-16
+  },
+  "fk_rotation_orthonormal": {
+    "pass": true,
+    "max_err": 7.771561172376096e-16
+  },
+  "jacobian_finite_difference": {
+    "pass": true,
+    "max_abs_err": 2.5181767782100906e-10
+  },
+  "rpy_roundtrip": {
+    "pass": true,
+    "max_err": 5.190292640122607e-15
+  },
+  "rot_log_norm_equals_angle": {
+    "pass": true
+  },
+  "analytical_all_solutions_fk_consistent": {
+    "pass": true,
+    "n_solutions": 93705,
+    "max_pos_err_m": 1.7308889685617573e-15,
+    "max_rot_err_rad": 3.6500241499888574e-08,
+    "mean_valid_solutions_per_pose": 4.68525
+  },
+  "analytical_recovers_ground_truth_branch": {
+    "pass": true,
+    "max_joint_err_rad_nonsingular": 1.6551204851111834e-11,
+    "time_per_pose_8sol_us": 5.4238853976130486
+  },
+  "dls_converges_from_near_seed": {
+    "pass": true,
+    "success_rate": 0.9995,
+    "median_iters": 3.0
+  },
+  "dls_from_home_seed_info": {
+    "success_rate": 0.6985,
+    "median_iters": 16.0
+  }
+}

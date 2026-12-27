@@ -1,0 +1,8 @@
+{
+  "exp": "E0_allbranches_xyz_rpy_angle",
+  "best_epoch": 90,
+  "best_val_mse_norm": 0.8753264546394348,
+  "epochs_run": 120,
+  "train_time_s": 104.7,
+  "params": 200710
+}

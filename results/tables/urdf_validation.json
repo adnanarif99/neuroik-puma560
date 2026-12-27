@@ -1,0 +1,6 @@
+{
+  "urdf": "ros2_ws/src/neuroik_puma560/urdf/puma560.urdf",
+  "n_random_configs": 2000,
+  "max_abs_diff_T_urdf_vs_dh": 6.029093613246772e-10,
+  "pass": true
+}

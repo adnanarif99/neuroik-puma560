@@ -1,0 +1,8 @@
+{
+  "exp": "E4_xyz_6d_sincos_1M",
+  "best_epoch": 297,
+  "best_val_mse_norm": 0.004456046968698502,
+  "epochs_run": 300,
+  "train_time_s": 833.8,
+  "params": 203020
+}

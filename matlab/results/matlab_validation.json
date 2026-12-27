@@ -1,0 +1,62 @@
+{
+  "matlab_version": "26.1.0.3346908 (R2026a) Update 5",
+  "n": 5000,
+  "fk_max_abs_diff_vs_python": 4.4408920985006262E-16,
+  "analytical_max_pos_err_m": 1.4905545222651586E-15,
+  "analytical_max_joint_recovery_err_rad_nonsingular": 7.6916251146030845E-13,
+  "analytical_mean_valid_solutions": 4.4504,
+  "analytical_time_per_pose_8sol_us": 63.474533333333341,
+  "lm_qn_success_rate": 0.886,
+  "lm_qn_median_iters": 12,
+  "lm_qn_time_per_pose_us": 547.217375,
+  "ann_E1_xyz_rpy_angle": {
+    "exp": "E1_xyz_rpy_angle",
+    "max_abs_diff_vs_python_rad": 1.7128603826410682E-5,
+    "joint_MAE_deg": 5.033598421961698,
+    "pos_err_mean_mm": 22.470282406782278,
+    "pos_err_median_mm": 19.732564273528098,
+    "pos_err_p95_mm": 48.508848153685946,
+    "rot_err_mean_deg": 17.045777863831042,
+    "time_batch_us_per_pose": 7.9206666666666656
+  },
+  "ann_E2_xyz_6d_angle": {
+    "exp": "E2_xyz_6d_angle",
+    "max_abs_diff_vs_python_rad": 1.5593077054454341E-5,
+    "joint_MAE_deg": 4.4594076843481814,
+    "pos_err_mean_mm": 22.554406226950348,
+    "pos_err_median_mm": 20.409468530439096,
+    "pos_err_p95_mm": 45.815207798887066,
+    "rot_err_mean_deg": 14.159108005059895,
+    "time_batch_us_per_pose": 1.950375
+  },
+  "ann_E3_xyz_6d_sincos": {
+    "exp": "E3_xyz_6d_sincos",
+    "max_abs_diff_vs_python_rad": 8.4629320450169132E-5,
+    "joint_MAE_deg": 2.0365337091493334,
+    "pos_err_mean_mm": 12.32619862660153,
+    "pos_err_median_mm": 10.996071247016435,
+    "pos_err_p95_mm": 25.37555062502318,
+    "rot_err_mean_deg": 4.3974568849222813,
+    "time_batch_us_per_pose": 1.8447416666666667
+  },
+  "ann_E4_xyz_6d_sincos_1M": {
+    "exp": "E4_xyz_6d_sincos_1M",
+    "max_abs_diff_vs_python_rad": 3.3505837148783968E-5,
+    "joint_MAE_deg": 1.3115834111897253,
+    "pos_err_mean_mm": 9.6248913535556966,
+    "pos_err_median_mm": 8.4613428441736751,
+    "pos_err_p95_mm": 20.091519819807925,
+    "rot_err_mean_deg": 3.0103967062602655,
+    "time_batch_us_per_pose": 1.8674166666666665
+  },
+  "ann_E5_xyz_6d_sincos_1M_w512": {
+    "exp": "E5_xyz_6d_sincos_1M_w512",
+    "max_abs_diff_vs_python_rad": 0.00011217367168336878,
+    "joint_MAE_deg": 1.1710330826044304,
+    "pos_err_mean_mm": 7.7931980537210279,
+    "pos_err_median_mm": 6.8726431769922032,
+    "pos_err_p95_mm": 15.867352458698059,
+    "rot_err_mean_deg": 2.634831912043091,
+    "time_batch_us_per_pose": 4.3691916666666666
+  }
+}
