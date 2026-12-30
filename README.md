@@ -1,5 +1,7 @@
 # NeuroIK: Deep-Learning Inverse Kinematics of a 6-DOF PUMA 560
 
+[![Tests](https://github.com/adnanarif99/neuroik-puma560/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/adnanarif99/neuroik-puma560/actions/workflows/tests.yml)
+
 A neural network that maps a desired end-effector pose to the six joint angles of a PUMA 560, compared against closed-form and numerical inverse kinematics, cross-checked in MATLAB, and executed in ROS 2 and Gazebo.
 
 ![Circle tracking with ANN inverse kinematics](results/figures/anim_circle_r10cm.gif)
