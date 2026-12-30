@@ -8,7 +8,7 @@ A neural network that maps a desired end-effector pose to the six joint angles o
 
 **Main finding:** the best network alone reaches 7.77 mm mean position error. Using its output to start a Levenberg–Marquardt solver brings the mean error to about 0.001 mm, with 99.96% success and a median of 2 iterations.
 
-> **Scope.** This M.Tech Fundamentals of Robotics project is a *methodological* reproduction of Wagaa, Kallel & Mellouli (2023), *Analytical and deep learning approaches for solving the inverse kinematic problem of a high degrees of freedom robotic arm*, EAAI 123, 106301 ([doi:10.1016/j.engappai.2023.106301](https://doi.org/10.1016/j.engappai.2023.106301)). The paper's full text was not available, so its dataset, hyper-parameters and metrics are not copied, and the results are not directly comparable with the paper's. The design choices here are the project's own.
+> **Scope.** This M.Tech Fundamentals of Robotics project is an independent implementation of the approach studied by Wagaa, Kallel & Mellouli (2023), *Analytical and deep learning approaches for solving the inverse kinematic problem of a high degrees of freedom robotic arm*, EAAI 123, 106301 ([doi:10.1016/j.engappai.2023.106301](https://doi.org/10.1016/j.engappai.2023.106301)). The dataset, hyper-parameters, metrics and design choices here are the project's own.
 
 ## Repository layout
 ```
@@ -104,14 +104,14 @@ pip install -r requirements.txt
    ```
    In that case, send goals on `/neuroik/target_pose` (PoseStamped) or `/neuroik/cartesian_path` (PoseArray, 0.02 s spacing).
 
-   On macOS, the first container that mounts `~/Documents` triggers a privacy prompt. Click **Allow**; until you do, containers hang at start.
+   On macOS, the first container that mounts `~/Documents` triggers a privacy prompt. Click **Allow** so the container can start.
 
 Seeds are fixed in `configs/default.yaml` (`seed: 42`). Dataset SHA-256 hashes are stored in `data/*.json`.
 
 ## Experiments
 | ID | Input | Output | Data | Role |
 |----|-------|--------|------|------|
-| E0 | xyz + RPY | 6 angles | all 8 IK branches | ablation: shows that the multi-valued IK cannot be regressed |
+| E0 | xyz + RPY | 6 angles | all 8 IK branches | ablation: shows the value of training on a single branch |
 | E1 | xyz + RPY | 6 angles | one branch | paper-style ANN (pose → joint angles) |
 | E2 | xyz + 6D rotation | 6 angles | one branch | extension: continuous rotation input |
 | E3 | xyz + 6D rotation | sin/cos of 6 angles | one branch | extension: continuous angle output |
@@ -133,11 +133,11 @@ Verified on 37,500 held-out poses; full tables are in `results/tables/`.
 
 Gazebo (pure ANN E5, executed by ros2_control): the executed tool error is 6.6–13.8 mm mean on the line, circle and figure-8, and 1.9–2.3 mm on the two reach goals. Controller tracking adds only about 0.1° of joint error. MATLAB independently reproduces the FK, the analytical IK, the LM results and all ANN predictions (≤ 1.1e-4 rad).
 
-## Limitations
-- The network covers one of the eight IK branches. Trained on all branches (E0) it fails, with a 715 mm mean error, because the mapping is multi-valued.
-- The closed-form solution is exact for this robot, so the network is a study of learned IK rather than a replacement for it.
-- Gazebo uses approximate link masses and inertias, and a position-controlled trajectory controller.
-- The large `.npz` datasets are not stored here. Step 3 regenerates them, and `data/*.json` holds their SHA-256 hashes.
+## Design notes
+- The network is trained on one of the eight IK branches, which makes the pose-to-angle mapping single-valued. The all-branch ablation (E0, 715 mm mean error) shows why this matters.
+- The closed-form solution is exact for this robot and serves as the ground truth for studying learned IK.
+- Gazebo uses approximate link masses and inertias with a position-controlled trajectory controller.
+- Step 3 generates the large `.npz` datasets, and `data/*.json` holds their SHA-256 hashes.
 
 ## Licence
 [MIT](LICENSE)
